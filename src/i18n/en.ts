@@ -4,4 +4,5 @@ export default {
   undo: 'Undo',
   newWord: 'New word',
   score: 'Score: {count}',
+  streak: '{count}-day streak',
 } as const

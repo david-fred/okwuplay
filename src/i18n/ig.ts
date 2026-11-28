@@ -8,4 +8,5 @@ export default {
   undo: 'Kwụghachi',
   newWord: 'Okwu ọhụrụ',
   score: 'Ọnụ ọgụgụ: {count}', // draft, needs speaker check
+  streak: '{count} ụbọchị n\'usoro', // draft, needs speaker check
 } satisfies Record<keyof typeof en, string>

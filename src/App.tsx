@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { words } from './data/words'
 import { tokenize } from './igbo/tiles'
 import { t, isComplete, type Locale } from './i18n'
+import { loadStreak, recordPlay } from './streak'
 
 // Extra letters so the player has to choose, not just rearrange.
 const DECOYS = ['a', 'e', 'i', 'o', 'u', 'n', 'm', 'r']
@@ -29,6 +30,7 @@ export default function App() {
   const [round, setRound] = useState(newRound)
   const [picked, setPicked] = useState<number[]>([]) // indexes into round.rack
   const [score, setScore] = useState(0)
+  const [streak, setStreak] = useState(loadStreak)
 
   const targetText = round.target.igbo.normalize('NFC').toLowerCase()
   const built = picked.map((i) => round.rack[i]).join('')
@@ -36,6 +38,7 @@ export default function App() {
 
   const prompt = t(locale, 'prompt').replace('{meaning}', round.target.english)
   const scoreLine = t(locale, 'score').replace('{count}', String(score))
+  const streakLine = t(locale, 'streak').replace('{count}', String(streak.count))
 
   // Count the score in the click handler, so a word can only score once.
   function pickTile(i: number) {
@@ -44,6 +47,7 @@ export default function App() {
     setPicked(nextPicked)
     if (nextBuilt === targetText) {
       setScore((s) => s + 1)
+      setStreak(recordPlay())
     }
   }
 
@@ -68,6 +72,7 @@ export default function App() {
       </div>
 
       <p>{scoreLine}</p>
+      <p>{streakLine}</p>
       <p>{prompt}</p>
 
       <div style={{ fontSize: 32, minHeight: 48, letterSpacing: 4 }}>
